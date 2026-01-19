@@ -1,22 +1,40 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+// import { SimpleAvatar } from '@/components/ui/avatar';
 import { Link } from 'expo-router';
+import { HamburgerMenu } from '../../components/ui/hamburger';
+import { ClickableAvatar } from '@/components/ui/clickable-avatar';
 
 export default function HomeScreen() {
+  // const openGithub = () => {
+  //   Linking.openURL('https://github.com/solohiddin1');
+  // };
+
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
       headerImage={
+        <View style={{flex: 1}}>
         <Image
           source={require('@/assets/images/partial-react-logo.png')}
           style={styles.reactLogo}
         />
+        <View style={styles.hamburger}>
+          <HamburgerMenu />
+        </View>
+        </View>
       }>
+        <ClickableAvatar
+          uri="https://github.com/solohiddin1.png1"
+          fallback="R"
+          size={50}
+          href="https://github.com/solohiddin1"
+        />
       <ThemedView style={styles.titleContainer}>
         <ThemedText type="title">Welcome!</ThemedText>
         <HelloWave />
@@ -46,7 +64,7 @@ export default function HomeScreen() {
             <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
             <Link.MenuAction
               title="Share"
-              icon="square.and.arrow.up"
+              // icon="square.and.arrow.up"
               onPress={() => alert('Share pressed')}
             />
             <Link.Menu title="More" icon="ellipsis">
@@ -68,10 +86,16 @@ export default function HomeScreen() {
         <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
         <ThemedText>
           {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText>
+          {` to get a fresh `}
+          <ThemedText type="defaultSemiBold">app</ThemedText>
+          {` directory. This will move the current `}
+          <ThemedText type="defaultSemiBold">app</ThemedText>
+          {` to \n`}
+          <ThemedText type="default">app-example</ThemedText>
+          {` and create a new, clean `}
+          <ThemedText type="defaultSemiBold">app</ThemedText>
+          {`.\n`}
         </ThemedText>
       </ThemedView>
     </ParallaxScrollView>
@@ -82,11 +106,11 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
   },
   stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+    gap: 10,
+    marginBottom: 10,
   },
   reactLogo: {
     height: 178,
@@ -94,5 +118,11 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     position: 'absolute',
+  },
+  hamburger: {
+    position: 'absolute',
+    top: 20,
+    left: 10,
+    // right: 20,
   },
 });
